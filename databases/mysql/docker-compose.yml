@@ -1,5 +1,4 @@
 services:
-  # Banco de Dados - MySQL 9.x
   db:
     image: mysql:9.0
     container_name: ${CONTAINER_NAME:-mysql}
@@ -9,10 +8,8 @@ services:
       MYSQL_USER: ${DB_USER:-user}
       MYSQL_PASSWORD: ${DB_PASSWORD:-secret}
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-rootsecret}
-    ports:
-      - "3306:3306"
     volumes:
-      - db-data:/var/lib/mysql
+      - ${MYSQL_DATA_PATH:-./data}:/var/lib/mysql
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
       interval: 10s
@@ -23,8 +20,4 @@ services:
 
 networks:
   proxy_network:
-    driver: bridge
-
-volumes:
-  db-data:
-    driver: local
+    external: true
