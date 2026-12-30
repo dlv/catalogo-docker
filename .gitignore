@@ -3,3 +3,6 @@
 **/data/
 
 *.log
+
+*.m2
+**/jenkins/jenkins_home/**
